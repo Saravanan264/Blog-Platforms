@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6366f1;
+  --color-primary-dark: #4f46e5;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-gray-50 text-gray-900 transition-colors duration-300;
+  }
+  
+  body.dark {
+    @apply bg-gray-900 text-gray-100;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+  }
+  
+  .dark .glass-card {
+    @apply bg-gray-800/70 border-gray-700/50 shadow-gray-900/50;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-600;
+  }
+  
+  .dark .text-gradient {
+    @apply bg-gradient-to-r from-indigo-400 to-purple-400;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-indigo-300 rounded-full;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-indigo-700;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-indigo-400;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-indigo-600;
+}
+
+/* React Quill Customizations for Dark Mode */
+.dark .ql-toolbar {
+  background: #374151;
+  border-color: #4b5563 !important;
+}
+
+.dark .ql-container {
+  border-color: #4b5563 !important;
+}
+
+.dark .ql-stroke {
+  stroke: #e5e7eb !important;
+}
+
+.dark .ql-fill {
+  fill: #e5e7eb !important;
+}
+
+.dark .ql-picker {
+  color: #e5e7eb !important;
+}
